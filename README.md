@@ -20,3 +20,15 @@ Esta primeira versão salva os dados no armazenamento local do navegador. Não e
 
 ## Download
 No GitHub: Code → Download ZIP.
+
+## Gerar instaladores para Windows e Android
+1. Abra a aba **Actions** deste repositório no GitHub.
+2. Selecione **Build 3D-Ryl Factory installers**.
+3. Clique em **Run workflow** e confirme em **Run workflow**.
+4. Quando os dois trabalhos terminarem, abra a execução e baixe os artefatos:
+   - `3D-Ryl-Factory-Windows-EXE`: instalador portátil `.exe`.
+   - `3D-Ryl-Factory-Android-APK`: APK de teste para Android.
+
+O APK gerado pelo fluxo é uma versão **debug**, adequada para instalação de teste; não é um APK de publicação assinado para Google Play. A versão Windows é portátil. Os arquivos só aparecem para download depois que a execução do GitHub Actions terminar com sucesso.
+
+A geração dos instaladores não adiciona autenticação, banco de dados remoto ou sincronização. Os dados continuam locais em cada aparelho.
