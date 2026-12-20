@@ -1,0 +1,38 @@
+{
+  "name": "3d-ryl-factory",
+  "version": "1.0.0",
+  "private": true,
+  "description": "3D-Ryl Factory desktop and Android app",
+  "main": "electron-main.cjs",
+  "scripts": {
+    "build:web": "node scripts/copy-web.cjs",
+    "build:windows": "npm run build:web && electron-builder --win portable",
+    "build:android": "npm run build:web && cap sync android"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/android": "^6.2.0",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.threeryl.factory",
+    "productName": "3D-Ryl Factory",
+    "files": [
+      "index.html",
+      "manifest.webmanifest",
+      "sw.js",
+      "electron-main.cjs"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": [
+        "portable"
+      ]
+    },
+    "artifactName": "3D-Ryl-Factory-${version}-Windows.${ext}"
+  }
+}
