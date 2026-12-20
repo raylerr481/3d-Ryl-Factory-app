@@ -12,7 +12,7 @@ create table if not exists public.businesses (
 create table if not exists public.business_members (
   business_id uuid not null references public.businesses(id) on delete cascade,
   user_id uuid not null references auth.users(id) on delete cascade,
-  role text not null check (role in ('owner','admin','staff')),
+  role text not null check (role in ('owner','admin')),
   created_at timestamptz not null default now(),
   primary key (business_id, user_id)
 );
