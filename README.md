@@ -34,6 +34,6 @@ O APK gerado pelo fluxo é uma versão **debug**, adequada para instalação de 
 A geração dos instaladores não adiciona autenticação, banco de dados remoto ou sincronização. Os dados continuam locais em cada aparelho.
 
 ## Sincronización en la nube (preparada, pendiente de conexión)
-La arquitectura recomendada usa un proyecto Supabase dedicado a 3D-Ryl Factory, separado de Bitey/BiteFixes. El esquema con autenticación, permisos, catálogo público sin costos internos y pedidos con control de stock está en `supabase/migrations/001_initial.sql`. La guía de configuración está en `supabase/SETUP.md`.
+La arquitectura recomendada usa un proyecto Supabase dedicado a 3D-Ryl Factory, separado de Bitey/BiteFixes. El esquema inicial está en `supabase/migrations/001_initial.sql` y el endurecimiento de permisos/RPC en `supabase/migrations/002_security_hardening.sql`; aplica ambas migraciones en ese orden. La guía de configuración está en `supabase/SETUP.md`.
 
 **Importante:** esto prepara la base de datos y las reglas de seguridad, pero la sincronización todavía no está activa en la interfaz. Para activarla hay que crear el proyecto Supabase, ejecutar la migración, registrar al administrador y conectar el cliente de la app con la URL y la clave pública del proyecto. Nunca añadir una clave `service_role` al código cliente.
