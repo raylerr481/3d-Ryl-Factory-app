@@ -6,7 +6,7 @@
 <header><div><h1>🧩 3D-Ryl Factory · Costos y Ganancias</h1><div class="muted">Control de productos, materiales, producción e inversiones</div></div><div><select id="language"><option value="es">Español</option><option value="pt">Português</option></select> <button id="backup">Exportar copia</button></div></header>
 <main><nav class="tabs"><button data-tab="dash" class="active">Resumen</button><button data-tab="products">Productos</button><button data-tab="materials">Materiales</button><button data-tab="production">Producción</button><button data-tab="sales">Ventas</button><button data-tab="expenses">Gastos e inversión</button><button data-tab="settings">Configuración</button></nav><div id="app"></div></main>
 <script>
-const defaults={pla:85,kw:1.1,kwh:0.25,wear:0.2,fail:5,mei:89,monthlyOther:30};
+const defaults={pla:85,kw:1.1,kwh:0.25,wear:0.2,fail:5,mei:89,monthlyOther:30,monthlyUnits:50};
 let db=JSON.parse(localStorage.getItem('ryl_cost_db')||'null')||{products:[],materials:[{id:'pla0',name:'PLA',unit:'g',price:85,quantity:1000}],production:[],sales:[],expenses:[],settings:defaults};
 db.settings={...defaults,...db.settings};let tab='dash';
 const $=id=>document.getElementById(id), money=n=>'R$ '+(Number(n)||0).toFixed(2).replace('.',','), num=n=>Math.max(0,Number(n)||0), uid=()=>crypto.randomUUID();
